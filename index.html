@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TPG SMI 2027 Simulator</title><meta name="claude:search" content="Simulator ujian latihan seleksi pertukaran pemuda dengan 50 soal pilihan ganda dan timer 20 menit. Peserta mengerjakan soal wawasan kebangsaan, psikologi, bahasa Indonesia, dan ketelitian, lalu melihat skor serta pembahasan. Tampilan navy, putih, dan emas.">
+
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--n:#0a1a33;--n2:#16315c;--g:#c9a227}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f5fa;color:#16213a}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+.hero{background:linear-gradient(160deg,var(--n),var(--n2));color:#fff;border-radius:20px;padding:34px 22px;text-align:center}
+.hero h1{font:700 clamp(26px,6vw,40px) Georgia,serif}.hero h1 span{color:var(--g)}
+.hero p{max-width:560px;margin:12px auto;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(201,162,39,.5);padding:6px 14px;border-radius:99px;font-size:14px}
+.btn{background:var(--g);color:var(--n);font-weight:700;padding:14px 26px;border-radius:12px;letter-spacing:.5px;transition:.2s;margin:6px}
+.btn:hover{transform:translateY(-2px)}.btn.o{background:transparent;color:#fff;border:1.5px solid var(--g)}.btn.d{background:var(--n);color:#fff}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(10,26,51,.08);animation:in .3s;margin-top:16px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.top{background:var(--n);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:0;z-index:5}
+.tm{font:700 22px ui-monospace,monospace;color:var(--g)}.tm.low{color:#ff6b6b}
+.bar{height:5px;background:#dde3ee}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+.sub{font-size:13px;color:#5b6784;text-align:center;margin-top:6px}
+.ex{display:grid;grid-template-columns:1fr 290px;gap:16px}.ex .card{margin-top:16px}
+@media(max-width:800px){.ex{grid-template-columns:1fr}.gr{grid-template-columns:repeat(10,1fr)!important}}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #dde3ee;border-radius:12px;padding:12px 14px;margin-top:10px;transition:.15s;color:inherit}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:#e8edf6;display:grid;place-items:center;font-size:14px}
+.opt.s{border-color:var(--g);background:#fffaf0}.opt.s b{background:var(--g);color:var(--n)}
+.opt.ok{border-color:#2e9d5b;background:#eefaf2}.opt.bad{border-color:#d64545;background:#fdeeee}
+.q{font-size:18px;white-space:pre-line;margin:12px 0 6px}.q.m{font-family:ui-monospace,monospace;letter-spacing:1px}
+.cat{font-size:12px;font-weight:700;color:var(--n2);background:#e8edf6;padding:3px 10px;border-radius:99px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nb{background:var(--n);color:#fff;padding:10px 20px;border-radius:10px}.nb:disabled{opacity:.35}
+.fb{background:#fff;border:1.5px solid var(--g);color:var(--n);padding:4px 12px;border-radius:99px;font-size:13px}.fb.on{background:var(--g)}
+.gr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.g{aspect-ratio:1;border-radius:8px;background:#e8edf6;color:var(--n);font-weight:600;position:relative}
+.g.a{background:var(--n2);color:#fff}.g.f::after{content:"";position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--g)}.g.c{outline:3px solid var(--g)}
+.lg{font-size:12px;color:#5b6784}
+.sc{width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center;background:linear-gradient(160deg,var(--n),var(--n2));color:var(--g);font:700 48px Georgia,serif;border:5px solid var(--g)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.st div{background:#f3f5fa;border-radius:12px;padding:12px;text-align:center}.st b{display:block;font-size:22px;color:var(--n2)}
+.cb{height:10px;background:#e8edf6;border-radius:9px;overflow:hidden;margin:4px 0 12px}.cb i{display:block;height:100%;background:var(--g)}
+.ex2{background:#f3f5fa;border-left:4px solid var(--g);padding:10px 12px;border-radius:8px;margin-top:12px;font-size:15px}
+.tag{font-size:12px;font-weight:700;margin-left:auto}
+.hi{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e8edf6;font-size:14px}
+#modal{display:none;position:fixed;inset:0;background:rgba(10,26,51,.7);place-items:center;z-index:9}#modal.show{display:grid}
+.mb{background:#fff;border-radius:16px;padding:24px;max-width:360px;margin:16px;text-align:center}
+</style></head><body>
+<div id="app"></div><div id="modal"></div>
+<script>
+const $=s=>document.querySelector(s);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rn=(a,b)=>a+(Math.random()*(b-a+1)|0);
+const fm=ms=>{const s=Math.round(ms/1000);return (s/60|0)+":"+String(s%60).padStart(2,"0")};
+function mk(c,q,r,w,e){const o=sh([r,...w]);return{c,q,o,a:o.indexOf(r),e}}
+
+/* ===== BANK SOAL: [soal, benar, salah1, salah2, salah3, pembahasan] ===== */
+const W=[
+["Sila ketiga Pancasila berbunyi …","Persatuan Indonesia","Kemanusiaan yang adil dan beradab","Kerakyatan yang dipimpin oleh hikmat kebijaksanaan","Keadilan sosial bagi seluruh rakyat Indonesia","Sila ke-3 adalah Persatuan Indonesia, lambangnya pohon beringin."],
+["Lambang sila pertama Pancasila adalah …","Bintang","Rantai","Pohon beringin","Padi dan kapas","Sila ke-1 berlambang bintang; rantai untuk sila ke-2."],
+["Sumpah Pemuda diikrarkan pada tanggal …","28 Oktober 1928","20 Mei 1908","17 Agustus 1945","10 November 1945","Sumpah Pemuda lahir dari Kongres Pemuda II, 28 Oktober 1928."],
+["Teks Proklamasi Kemerdekaan Indonesia dibacakan pada …","17 Agustus 1945","1 Juni 1945","18 Agustus 1945","28 Oktober 1945","Proklamasi dibacakan Soekarno–Hatta pada 17 Agustus 1945."],
+["Semboyan Bhinneka Tunggal Ika diambil dari kitab …","Sutasoma karangan Mpu Tantular","Negarakertagama karangan Mpu Prapanca","Pararaton","Arjunawiwaha karangan Mpu Kanwa","Frasa ini terdapat dalam kitab Sutasoma karya Mpu Tantular."],
+["Pasal 1 ayat (3) UUD 1945 menyatakan bahwa Indonesia adalah negara …","hukum","agama","kekuasaan","federal","Pasal 1 ayat (3): Negara Indonesia adalah negara hukum."],
+["Ketua BPUPKI adalah …","dr. K.R.T. Radjiman Wedyodiningrat","Ir. Soekarno","Mohammad Hatta","Mr. Soepomo","BPUPKI diketuai dr. Radjiman Wedyodiningrat."],
+["Lembaga yang berwenang menguji undang-undang terhadap UUD 1945 adalah …","Mahkamah Konstitusi","Mahkamah Agung","Dewan Perwakilan Rakyat","Badan Pemeriksa Keuangan","Pengujian UU terhadap UUD adalah kewenangan Mahkamah Konstitusi."],
+["Wakil Presiden pertama Republik Indonesia adalah …","Mohammad Hatta","Sutan Sjahrir","Adam Malik","Sri Sultan Hamengkubuwono IX","Mohammad Hatta mendampingi Soekarno sejak 1945."],
+["Pancasila sebagai dasar negara disahkan oleh …","PPKI pada 18 Agustus 1945","BPUPKI pada 1 Juni 1945","DPR pada 1950","MPR pada 1999","PPKI mengesahkan UUD 1945 beserta Pancasila pada 18 Agustus 1945."],
+["Peristiwa Rengasdengklok bertujuan untuk …","mendesak Soekarno–Hatta segera memproklamasikan kemerdekaan","menyerahkan Jepang kepada Sekutu","membentuk BPUPKI","menyusun UUD 1945","Golongan muda membawa Soekarno–Hatta agar segera memproklamasikan kemerdekaan."],
+["Hari Kebangkitan Nasional diperingati setiap 20 Mei berdasarkan berdirinya …","Budi Utomo","Sarekat Islam","Indische Partij","Perhimpunan Indonesia","Budi Utomo berdiri 20 Mei 1908."],
+["Pemilihan presiden secara langsung oleh rakyat pertama kali dilaksanakan pada tahun …","2004","1999","1955","2009","Pilpres langsung pertama terjadi pada 2004 setelah amandemen UUD 1945."],
+["Wawasan Nusantara adalah …","cara pandang bangsa Indonesia yang utuh terhadap wilayah, bangsa, dan lingkungannya","kebijakan perdagangan antarpulau","strategi perang gerilya","sistem pemerintahan daerah","Wawasan Nusantara = cara pandang utuh menyeluruh bangsa Indonesia atas dirinya dan lingkungannya."],
+["Deklarasi Djuanda 1957 menyatakan bahwa …","laut di antara pulau-pulau Indonesia merupakan bagian wilayah NKRI","Indonesia menjadi negara serikat","Indonesia keluar dari PBB","Papua bergabung dengan Indonesia","Deklarasi Djuanda menjadi dasar konsep negara kepulauan."],
+["Pencipta lagu kebangsaan Indonesia Raya adalah …","W.R. Supratman","Ismail Marzuki","C. Simanjuntak","H. Mutahar","Indonesia Raya diciptakan W.R. Supratman (1928)."],
+["Musyawarah mufakat dalam mengambil keputusan mencerminkan sila ke-…","4","1","2","5","Sila ke-4 menekankan permusyawaratan dalam perwakilan."],
+["Sikap saling menghormati antarumat beragama mencerminkan sila ke-…","1","3","4","5","Sila ke-1 (Ketuhanan Yang Maha Esa) meliputi toleransi beragama."],
+["Perekonomian dan sumber daya alam yang menguasai hajat hidup orang banyak diatur dalam Pasal … UUD 1945","33","28","27","31","Pasal 33 mengatur perekonomian dan penguasaan sumber daya alam oleh negara."],
+["UUD 1945 telah diamandemen sebanyak … kali (1999–2002)","4","2","3","5","Amandemen dilakukan empat kali: 1999, 2000, 2001, 2002."],
+["Lembaga negara yang memeriksa pengelolaan dan tanggung jawab keuangan negara adalah …","BPK","KPK","OJK","Bank Indonesia","BPK bertugas memeriksa keuangan negara."],
+["Sistem pemerintahan Indonesia adalah …","presidensial","parlementer","monarki konstitusional","federal","Presiden adalah kepala negara sekaligus kepala pemerintahan."],
+["Pertempuran 10 November 1945 di Surabaya diperingati sebagai …","Hari Pahlawan","Hari Sumpah Pemuda","Hari Kartini","Hari Pendidikan Nasional","10 November adalah Hari Pahlawan."],
+["ASEAN didirikan pada 8 Agustus 1967 di …","Bangkok","Jakarta","Manila","Kuala Lumpur","Deklarasi Bangkok melahirkan ASEAN."],
+["Konferensi Asia Afrika 1955 diselenggarakan di …","Bandung","Jakarta","Yogyakarta","Surabaya","KAA 1955 berlangsung di Bandung."],
+["Semboyan 'Tut Wuri Handayani' dicetuskan oleh …","Ki Hajar Dewantara","R.A. Kartini","Dewi Sartika","K.H. Ahmad Dahlan","Tut Wuri Handayani adalah bagian dari ajaran Ki Hajar Dewantara."],
+["Membayar pajak merupakan contoh …","kewajiban warga negara","hak warga negara","kebebasan berpendapat","hak asasi manusia","Pajak adalah kewajiban warga negara."],
+["Pancasila disebut ideologi terbuka karena …","mampu menyesuaikan diri dengan perkembangan zaman tanpa mengubah nilai dasarnya","boleh diganti sewaktu-waktu","nilainya berbeda tiap daerah","tidak memiliki nilai dasar","Nilai dasar tetap, nilai instrumental dapat berkembang."],
+["Tujuan negara Indonesia dimuat dalam Pembukaan UUD 1945 alinea ke-…","4","1","2","3","Alinea keempat memuat tujuan, bentuk negara, dan dasar negara."]
+];
+const P=[
+["Rekan satu tim belum mengerjakan bagiannya padahal tenggat sudah dekat. Sikap terbaik Anda …","menanyakan kendalanya dan menawarkan bantuan sambil mengingatkan tenggat","mengerjakan semuanya sendiri tanpa memberi tahu siapa pun","langsung melaporkannya kepada pembimbing tanpa bicara dengannya","membiarkannya agar ia merasakan akibatnya","Komunikasi dan dukungan menjaga kerja sama tim."],
+["Anda melihat teman menyontek saat ujian. Tindakan paling tepat adalah …","menegurnya secara pribadi dan mengingatkan pentingnya kejujuran","pura-pura tidak tahu","ikut menyontek agar adil","mempermalukannya di depan kelas","Menegur secara pribadi menjaga integritas dan martabat."],
+["Dua anggota tim berdebat keras dan Anda ketua tim. Anda sebaiknya …","mendengarkan keduanya lalu mengajak mencari solusi yang disepakati bersama","memihak yang paling Anda sukai","menyuruh keduanya diam","mengganti mereka dari tim","Pemimpin yang baik menengahi secara adil."],
+["Anda berada di lingkungan dengan budaya baru. Sikap terbaik adalah …","mengamati, bertanya, dan menyesuaikan diri dengan menghormati kebiasaan setempat","tetap bersikap seperti di rumah tanpa peduli","menghindari semua orang","mengkritik kebiasaan setempat","Adaptasi yang baik memerlukan rasa hormat dan keterbukaan."],
+["Anda menemukan dompet berisi uang di tempat umum. Anda akan …","menyerahkannya kepada petugas atau berusaha mengembalikan kepada pemiliknya","mengambil uangnya lalu membuang dompetnya","membiarkannya saja","menyimpannya untuk diri sendiri","Itu wujud integritas."],
+["Rencana Anda gagal di tengah jalan. Langkah terbaik adalah …","mengevaluasi penyebabnya lalu menyusun rencana alternatif","menyalahkan keadaan","menyerah dan berhenti","mengulang cara yang sama persis","Pemecahan masalah dimulai dari evaluasi."],
+["Senior mengkritik hasil kerja Anda dengan tajam. Anda …","menyimak, memilah masukan yang berguna, lalu memperbaiki pekerjaan","membantah dan membalas dengan kritik","menghindari senior tersebut","mengabaikan semua masukan","Kritik adalah bahan untuk berkembang."],
+["Dua tugas penting memiliki tenggat yang sama. Anda sebaiknya …","menyusun prioritas berdasarkan urgensi dan meminta bantuan bila perlu","mengerjakan sebagian keduanya tanpa rencana","menunda keduanya sampai terakhir","memilih yang paling mudah saja","Prioritas dan pembagian beban menjadi kunci."],
+["Seorang teman pendiam tidak pernah berpendapat dalam diskusi. Anda …","memberi kesempatan dan mengajaknya berpendapat dengan nyaman","membiarkannya selalu diam","menertawakan sikap diamnya","mewakilkan pendapatnya tanpa bertanya","Inklusif membuat semua anggota berkontribusi."],
+["Atasan meminta laporan yang tidak sesuai data agar terlihat bagus. Anda …","menolak dengan sopan dan menyampaikan data apa adanya","menuruti agar aman","mengubah sebagian kecil data saja","membuatnya lalu diam-diam memberi tahu orang lain","Integritas berarti jujur meski ditekan."],
+["Pendapat Anda ditolak mayoritas tim. Anda …","menerima keputusan bersama dan tetap mendukung pelaksanaannya","mogok bekerja","menjelekkan keputusan di belakang tim","keluar dari tim","Menghargai keputusan kolektif adalah kedewasaan."],
+["Anda menyadari telah membuat kesalahan yang belum diketahui orang lain. Anda …","segera mengaku dan memperbaikinya","menyembunyikannya","melimpahkan kepada rekan","menunggu sampai ketahuan","Tanggung jawab berarti terbuka atas kesalahan."],
+["Teman kesulitan memahami materi saat Anda sedang sibuk. Anda …","menjadwalkan waktu lain untuk membantunya","menolak tanpa penjelasan","menyuruhnya belajar sendiri","membantu asal-asalan","Tetap peduli tanpa mengorbankan tanggung jawab."],
+["Anda menghadapi masalah tanpa petunjuk jelas. Langkah awal terbaik adalah …","mengidentifikasi masalah, mengumpulkan informasi, lalu mencoba solusi","menunggu orang lain menyelesaikan","menebak lalu berharap","menghindari masalah","Pemecahan masalah bersifat sistematis."],
+["Teman sekamar di program pertukaran punya kebiasaan berbeda yang mengganggu Anda. Anda …","mengomunikasikan kebutuhan dan membuat kesepakatan bersama","memendamnya sampai marah","meminta pindah kamar tanpa bicara","menyindir di media sosial","Komunikasi terbuka menyelesaikan perbedaan."],
+["Tenaga Anda menurun menjelang akhir kegiatan tim. Anda …","mengatur tenaga, memberi tahu tim, dan tetap menjaga komitmen","meninggalkan tim begitu saja","pura-pura sakit","menyuruh orang lain menggantikan tanpa bicara","Komitmen dan komunikasi tetap utama."]
+];
+const BK="analisis|analisa,apotek|apotik,atlet|atlit,objek|obyek,risiko|resiko,kualitas|kwalitas,standar|standart,nasihat|nasehat,silakan|silahkan,izin|ijin,praktik|praktek,aktif|aktip,hakikat|hakekat,kuitansi|kwitansi,sistem|sistim,teknik|tehnik,frekuensi|frekwensi,konkret|konkrit,subjek|subyek,napas|nafas,zaman|jaman,antre|antri,hierarki|hirarki,sekadar|sekedar,pikir|fikir".split(",").map(x=>x.split("|"));
+const SN="pandai|cerdas,bimbang|ragu,elok|indah,lazim|umum,sirna|lenyap,gigih|tekun,murka|marah,hening|sunyi,tangkas|cekatan,kukuh|kuat,mufakat|kesepakatan,lampau|silam,fasih|lancar,hakiki|sejati,makmur|sejahtera,tertib|teratur,nyaring|lantang,hemat|irit".split(",").map(x=>x.split("|"));
+const AN="fana|abadi,hulu|hilir,kikir|dermawan,rajin|malas,gelap|terang,cekatan|lamban,sukses|gagal,ramai|sepi,tumpul|tajam,kuno|modern,eksplisit|implisit,optimis|pesimis,mayoritas|minoritas,vertikal|horizontal,nisbi|mutlak,maju|mundur,sempit|luas".split(",").map(x=>x.split("|"));
+const oth=(L,i,k)=>sh(L.filter((_,j)=>j!=i)).slice(0,3).map(x=>x[k]);
+const BP=[];
+BK.forEach((p,i)=>{
+ BP.push(()=>mk("Bahasa Indonesia","Bentuk kata baku yang tepat adalah …",p[0],[p[1],...oth(BK,i,1).slice(0,2)],"Bentuk baku: "+p[0]+" (bukan "+p[1]+")."));
+ BP.push(()=>mk("Bahasa Indonesia","Kata berikut yang TIDAK baku adalah …",p[1],oth(BK,i,0),"Bentuk yang benar: "+p[0]+", bukan "+p[1]+"."));
+});
+SN.forEach((p,i)=>BP.push(()=>mk("Bahasa Indonesia","Sinonim kata '"+p[0]+"' adalah …",p[1],oth(SN,i,1),"'"+p[0]+"' bersinonim dengan '"+p[1]+"'.")));
+AN.forEach((p,i)=>BP.push(()=>mk("Bahasa Indonesia","Antonim kata '"+p[0]+"' adalah …",p[1],oth(AN,i,1),"Lawan kata '"+p[0]+"' adalah '"+p[1]+"'.")));
+
+/* ===== KETELITIAN (dibuat otomatis, tidak terbatas) ===== */
+const ch="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",rc=s=>s[rn(0,s.length-1)];
+const near=k=>sh([k-2,k-1,k+1,k+2,k+3].filter(x=>x>=0)).slice(0,3);
+const rs=L=>[...Array(L)].map(()=>rc(ch)).join("");
+function K1(){const a=[...rs(8)],b=[...a],k=rn(0,4),ix=sh([0,1,2,3,4,5,6,7]).slice(0,k).sort((x,y)=>x-y);
+ ix.forEach(i=>{let c;do c=rc(ch);while(c==a[i]);b[i]=c});
+ return mk("Ketelitian","Bandingkan kedua kode berikut:\n"+a.join("")+"\n"+b.join("")+"\nBerapa karakter yang berbeda?",k+" karakter",near(k).map(x=>x+" karakter"),k?"Perbedaan ada pada posisi ke-"+ix.map(i=>i+1).join(", ")+" (total "+k+").":"Kedua kode identik, tidak ada perbedaan.")}
+function K2(){const g=rn(0,2),s=rn(2,9),d=rn(2,8),m=rn(2,3),sq=[];let v=g==2?100+s*10:s,r;
+ for(let i=0;i<5;i++){sq.push(v);v=g==0?v+d:g==1?v*m:v-d*3}
+ r=g==0?"ditambah "+d:g==1?"dikali "+m:"dikurangi "+d*3;
+ const w=[...new Set([v+1,v-1,v+2,v-2,v+d,v-d].filter(x=>x!=v&&x>=0))];
+ return mk("Ketelitian","Lanjutkan pola berikut:\n"+sq.join(", ")+", …",""+v,sh(w).slice(0,3).map(String),"Setiap suku "+r+", sehingga suku berikutnya "+v+".")}
+function K3(){const t=rn(1,9);let s="";for(let i=0;i<28;i++){s+=rn(1,9);if(i%4==3&&i<27)s+=" "}
+ const k=[...s].filter(x=>x==t).length;
+ return mk("Ketelitian","Berapa kali angka "+t+" muncul pada deretan berikut?\n"+s,k+" kali",near(k).map(x=>x+" kali"),"Hitung satu per satu: angka "+t+" muncul "+k+" kali.")}
+function K4(){const L=rn(6,8),x=rs(L),mut=s=>{const a=[...s],i=rn(0,L-1);let c;do c=rc(ch);while(c==a[i]);a[i]=c;return a.join("")};
+ const w=[0,1,2].map(()=>{const y=rs(L);return y+" | "+mut(y)});
+ return mk("Ketelitian","Manakah pasangan kode yang IDENTIK (sama persis)?",x+" | "+x,w,"Pasangan lainnya memiliki satu karakter yang berbeda.")}
+const KG=()=>sh([K1,K1,K1,K2,K2,K3,K3,K4,K4,K4]).map(f=>f());
+
+/* ===== STATE ===== */
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=ld("tpg_s"),H=ld("tpg_h")||[],V="home",tm,RF="all",BANK=[],BV=null;
+const newD=()=>({p:1,seen:[],wr:{},cat:{}});
+let D=Object.assign(newD(),ld("tpg_d")||{});
+const save=()=>sv("tpg_s",S),sd=()=>sv("tpg_d",D);
+const QUOTA={"Wawasan Kebangsaan":8,"Singapura":6,"Malaysia":6,"Thailand":6,"Psikologi":8,"Bahasa Indonesia":8};
+function pool(){const L=[],add=(c,id,f)=>L.push({c,id,f});
+ W.forEach((x,i)=>add("Wawasan Kebangsaan","W"+i,()=>mk("Wawasan Kebangsaan",x[0],x[1],x.slice(2,5),x[5])));
+ P.forEach((x,i)=>add("Psikologi","P"+i,()=>mk("Psikologi",x[0],x[1],x.slice(2,5),x[5])));
+ BP.forEach((f,i)=>add("Bahasa Indonesia","B"+i,f));
+ BANK.forEach(x=>add(x.cat,x.id,()=>{const q=mk(x.cat,x.q,x.o[x.a],x.o.filter((_,j)=>j!=x.a),x.e);q.sub=x.sub;q.lv=x.lv;return q}));
+ return L}
+function compose(){const L=pool(),un=L.filter(x=>!D.seen.includes(x.id)),out=[];
+ for(const c in QUOTA)out.push(...sh(un.filter(x=>x.c==c)).slice(0,QUOTA[c]));
+ let need=42-out.length;
+ if(need>0)out.push(...sh(un.filter(x=>!out.includes(x))).slice(0,need));
+ need=42-out.length;const rep=Math.max(0,need);
+ if(need>0)out.push(...sh(L.filter(x=>!out.includes(x))).slice(0,need));
+ const ks=[K1,K1,K2,K2,K3,K3,K4,K4].map(f=>{const q=f();q.id="K"+Date.now().toString(36)+rn(0,9999);return q});
+ return{qs:sh([...out.map(x=>{const q=x.f();q.id=x.id;return q}),...ks]),rep}}
+function start(mode,qq,no){mode=mode||"n";let qs,rep=0;
+ if(mode=="n"){if(D.p>20){alert("Ke-20 simulasi sudah selesai. Pakai Latihan Soal Salah atau Reset progres.");return}const c=compose();qs=c.qs;rep=c.rep;no=D.p}
+ else qs=qq.map(q=>({...q,o:[...q.o]}));
+ S={qs,mode,no,rep,an:Array(qs.length).fill(null),fl:Array(qs.length).fill(0),i:0,t0:Date.now(),end:Date.now()+12e5,done:0};save();show("exam")}
+function prac(){const a=Object.values(D.wr);if(!a.length){alert("Belum ada soal yang pernah salah.");return}start("w",sh(a).slice(0,50),0)}
+function resetAll(){if(confirm("Hapus SEMUA progres dan riwayat nilai? Tindakan ini tidak bisa dibatalkan.")){D=newD();H=[];S=null;sd();sv("tpg_h",H);sv("tpg_s",null);show("home")}}
+async function init(){
+ try{const r=await fetch("soal.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();sv("tpg_bank",j)}catch(e){}
+ const j=ld("tpg_bank");if(j&&j.q){BV=j;BANK=j.q.filter(x=>x.id&&x.o&&x.o.length==4&&x.a>=0&&x.a<4&&x.e)}
+ try{navigator.serviceWorker.register("sw.js")}catch(e){}
+ render()}
+function show(v){V=v;render();scrollTo(0,0)}
+function render(){clearInterval(tm);
+ $("#app").innerHTML=V=="home"?home():V=="exam"?exam():V=="result"?result():review();
+ if(V=="exam"){tm=setInterval(tick,500);tick()}}
+function tick(){const r=S.end-Date.now();if(r<=0){fin();return}const e=$("#tm");if(e){e.textContent=fm(r);e.classList.toggle("low",r<3e5)}}
+const dt=d=>new Date(d).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+
+function dash(){const n=H.filter(h=>h.m=="n"),k=n.length,avg=k?Math.round(n.reduce((a,h)=>a+h.sc,0)/k):0,best=k?Math.max(...n.map(h=>h.sc)):0,
+ cs=Object.entries(D.cat).filter(([,v])=>v.n>=5).map(([a,v])=>[a,Math.round(v.c/v.n*100)]).sort((a,b)=>b[1]-a[1]),nw=Object.keys(D.wr).length,
+ f=x=>x?x[0]+" ("+x[1]+"%)":"-",dl=k>1?n[0].sc-n[k-1].sc:null;
+ return `<div class="card"><b>Dashboard perkembangan</b><div class="st"><div><b>${k}/20</b>Simulasi selesai</div><div><b>${D.seen.length}</b>Soal unik dikerjakan</div><div><b>${avg}</b>Rata-rata</div><div><b>${best}</b>Tertinggi</div><div><b>${Math.round(k/20*100)}%</b>Progres</div></div>
+ <p>Terkuat: <b>${f(cs[0])}</b><br>Terlemah: <b>${f(cs[cs.length-1])}</b><br>Perkembangan: <b>${dl===null?"-":(dl>=0?"+":"")+dl+" poin sejak simulasi pertama"}</b></p>
+ <button class="btn d" onclick="prac()">LATIHAN SOAL SALAH (${nw})</button>
+ <details><summary>Daftar soal yang pernah salah</summary>${Object.values(D.wr).slice(0,30).map(q=>`<div class="hi"><span>${q.c}: ${q.q.split("\n")[0].slice(0,70)}</span></div>`).join("")||"Belum ada."}</details>
+ <p style="margin-top:10px"><b>Riwayat</b></p>${H.slice(0,12).map(h=>`<div class="hi"><span>${h.m=="n"?"Simulasi #"+h.no:h.m=="r"?"Ulang #"+h.no:"Latihan salah"} · ${dt(h.d)}</span><span>${fm(h.dur)}</span><b>${h.sc}</b></div>`).join("")||"Belum ada."}
+ <p class="lg" style="margin-top:10px">Bank: ${pool().length} soal + Ketelitian otomatis. ${BV?"Diperbarui "+BV.upd:"Bank tambahan belum termuat."}</p>
+ <button class="fb" onclick="resetAll()">Reset progres</button></div>`}
+function home(){
+ return `<div class="wrap"><div class="hero"><h1>TPG SMI <span>2027</span> Simulator</h1>
+ <p>Persiapan SMI Youth Exchange #16 (Indonesia, Singapura, Malaysia, Thailand). 50 soal, 20 menit, soal diacak setiap sesi.</p>
+ <div class="chips"><span class="chip">50 soal</span><span class="chip">20 menit</span><span class="chip">Skor maks. 100</span></div>
+ ${S&&!S.done?`<button class="btn" onclick="show('exam')">LANJUTKAN UJIAN</button><button class="btn o" onclick="if(confirm('Mulai sesi baru? Sesi yang berjalan akan hilang.'))start()">SESI BARU</button>`:`<button class="btn" onclick="start()">${D.p>20?"20 SIMULASI SELESAI":"MULAI SIMULASI #"+D.p}</button>`}
+ ${S&&S.done?`<button class="btn o" onclick="show('result')">LIHAT HASIL TERAKHIR</button>`:""}
+ </div>${dash()}</div>`}
+function exam(){const q=S.qs[S.i],i=S.i,n=S.qs.length,d=S.an.filter(x=>x!==null).length;
+ return `<div class="top"><b>TPG SMI 2027</b><span id="tm" class="tm">${fm(Math.max(0,S.end-Date.now()))}</span></div>
+ <div class="bar"><i style="width:${d/n*100}%"></i></div><div class="sub">Progres: ${d}/${n} terjawab</div>
+ <div class="wrap ex"><div class="card"><div class="row"><span class="cat">${q.c} · Soal ${i+1}/${n}</span>
+ <button class="fb ${S.fl[i]?"on":""}" onclick="fl()">${S.fl[i]?"★ Ditandai":"☆ Tandai"}</button></div>
+ <div class="q ${q.c=="Ketelitian"?"m":""}">${q.q}</div>
+ ${q.o.map((t,j)=>`<button class="opt ${S.an[i]===j?"s":""}" onclick="pk(${j})"><b>${"ABCD"[j]}</b><span>${t}</span></button>`).join("")}
+ <div class="nav"><button class="nb" onclick="go(${i-1})" ${i==0?"disabled":""}>← Sebelumnya</button><button class="nb" onclick="go(${i+1})" ${i==n-1?"disabled":""}>Berikutnya →</button></div></div>
+ <div class="card"><b>Daftar soal</b><div class="gr">${S.qs.map((_,k)=>`<button class="g ${S.an[k]!==null?"a":""} ${S.fl[k]?"f":""} ${k==i?"c":""}" onclick="go(${k})">${k+1}</button>`).join("")}</div>
+ <div class="lg">Biru = terjawab · Abu = belum · Titik emas = ditandai</div>
+ <button class="btn d" style="width:100%;margin:14px 0 0" onclick="ask()">SELESAIKAN UJIAN</button></div></div>`}
+function go(k){if(k<0||k>=S.qs.length)return;S.i=k;save();render();scrollTo(0,0)}
+function pk(j){S.an[S.i]=S.an[S.i]===j?null:j;save();render()}
+function fl(){S.fl[S.i]=S.fl[S.i]?0:1;save();render()}
+function ask(){const u=S.an.filter(x=>x===null).length,f=S.fl.filter(x=>x).length;
+ $("#modal").innerHTML=`<div class="mb"><h3>Akhiri ujian?</h3><p style="margin:10px 0">Belum dijawab: <b>${u}</b> soal<br>Ditandai: <b>${f}</b> soal</p>
+ <button class="btn d" onclick="cl()">Kembali</button><button class="btn" onclick="cl();fin()">Ya, selesaikan</button></div>`;$("#modal").classList.add("show")}
+function cl(){$("#modal").classList.remove("show")}
+function fin(){clearInterval(tm);const n=S.qs.length,cats={};let c=0,b=0;
+ S.qs.forEach((q,i)=>{const k=cats[q.c]=cats[q.c]||{c:0,n:0},u=S.an[i];k.n++;
+  if(u===null)b++;else if(u===q.a){c++;k.c++;if(S.mode=="w")delete D.wr[q.id]}else if(S.mode!="r")D.wr[q.id]=q;
+  if(S.mode=="n"){if(!D.seen.includes(q.id))D.seen.push(q.id);const g=D.cat[q.c]=D.cat[q.c]||{c:0,n:0};g.n++;if(u===q.a)g.c++}});
+ const sc=Math.round(c/n*100);S.done=1;S.res={c,b,w:n-c-b,sc,dur:Math.min(Date.now(),S.end)-S.t0,cats};
+ if(S.mode=="n")D.p++;
+ H.unshift({d:Date.now(),sc,c,n,dur:S.res.dur,no:S.no,m:S.mode||"n"});H=H.slice(0,60);sv("tpg_h",H);sd();save();show("result")}
+function result(){const r=S.res,n=S.qs.length,m=S.mode;
+ return `<div class="wrap"><div class="card" style="text-align:center"><h2>${m=="w"?"Latihan Soal Salah":(m=="r"?"Ulangan Simulasi #":"Simulasi #")+(S.no||"-")}</h2><div class="sc">${r.sc}</div>
+ <div class="st"><div><b>${r.c}</b>Benar</div><div><b>${r.w}</b>Salah</div><div><b>${r.b}</b>Tidak dijawab</div><div><b>${Math.round(r.c/n*100)}%</b>Keberhasilan</div><div><b>${fm(r.dur)}</b>Waktu</div></div>
+ ${S.rep?`<p class="lg">${S.rep} soal berasal dari soal yang pernah muncul (bank belum cukup).</p>`:""}
+ <div style="text-align:left"><b>Nilai per kategori</b>${Object.entries(r.cats).map(([k,v])=>`<div class="row" style="margin-top:8px"><span>${k}</span><b>${v.c}/${v.n}</b></div><div class="cb"><i style="width:${v.c/v.n*100}%"></i></div>`).join("")}</div>
+ <button class="btn d" onclick="RF='all';show('review')">LIHAT PEMBAHASAN</button>
+ <button class="btn" onclick="start()">LANJUT KE HALAMAN BERIKUTNYA</button>
+ <button class="btn d" onclick="start('r',S.qs,S.no)">ULANGI SIMULASI INI</button><button class="btn d" onclick="show('home')">BERANDA</button></div></div>`}
+function review(){
+ const L=S.qs.map((q,i)=>({q,i,u:S.an[i]})).filter(x=>RF=="all"||x.u!==x.q.a);
+ return `<div class="top"><b>Pembahasan</b><button class="fb" onclick="show('result')">← Hasil</button></div>
+ <div class="wrap"><div class="row"><button class="btn ${RF=="all"?"d":"o"}" style="color:${RF=="all"?"#fff":"#16213a"}" onclick="RF='all';render()">Semua</button><button class="btn ${RF=="bad"?"d":"o"}" style="color:${RF=="bad"?"#fff":"#16213a"}" onclick="RF='bad';render()">Salah / kosong</button></div>
+ ${L.map(({q,i,u})=>{const st=u===null?"Tidak dijawab":u===q.a?"Benar":"Salah";
+ return `<div class="card"><div class="row"><span class="cat">${q.c} · Soal ${i+1}</span><b style="color:${u===q.a?"#2e9d5b":"#d64545"}">${st}</b></div>
+ <div class="q ${q.c=="Ketelitian"?"m":""}">${q.q}</div>
+ ${q.o.map((t,j)=>`<div class="opt ${j==q.a?"ok":j===u?"bad":""}"><b>${"ABCD"[j]}</b><span>${t}</span><span class="tag">${j==q.a?"✓ Kunci":""}${j===u&&j!=q.a?"✗ Jawabanmu":j===u?" · Jawabanmu":""}</span></div>`).join("")}
+ <div class="ex2"><b>Pembahasan:</b> ${q.e}</div></div>`}).join("")||`<div class="card">Tidak ada soal yang salah. Mantap!</div>`}
+ </div>`}
+init();
+</script></body></html>

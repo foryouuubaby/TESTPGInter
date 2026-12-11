@@ -1,0 +1,366 @@
+{
+"v": 1,
+"upd": "2026-12-11",
+"q": [
+{
+"id": "SG001",
+"cat": "Singapura",
+"sub": "Sejarah",
+"lv": "sedang",
+"q": "Singapura menjadi negara berdaulat setelah berpisah dari Malaysia pada …",
+"o": [
+"9 Agustus 1965",
+"31 Agustus 1957",
+"16 September 1963",
+"1 Januari 1959"
+],
+"a": 0,
+"e": "Singapura berpisah dari Malaysia dan merdeka pada 9 Agustus 1965."
+},
+{
+"id": "SG002",
+"cat": "Singapura",
+"sub": "Mata uang",
+"lv": "mudah",
+"q": "Mata uang resmi Singapura adalah …",
+"o": [
+"Dolar Singapura",
+"Ringgit",
+"Baht",
+"Rupiah"
+],
+"a": 0,
+"e": "Mata uang Singapura adalah Dolar Singapura (SGD)."
+},
+{
+"id": "SG003",
+"cat": "Singapura",
+"sub": "Bahasa",
+"lv": "sedang",
+"q": "Manakah yang BUKAN bahasa resmi Singapura?",
+"o": [
+"Hokkien",
+"Tamil",
+"Mandarin",
+"Melayu"
+],
+"a": 0,
+"e": "Bahasa resmi Singapura: Inggris, Melayu, Mandarin, Tamil. Hokkien adalah dialek, bukan bahasa resmi."
+},
+{
+"id": "SG004",
+"cat": "Singapura",
+"sub": "Landmark",
+"lv": "mudah",
+"q": "Patung Merlion berupa makhluk berkepala singa dan bertubuh …",
+"o": [
+"ikan",
+"naga",
+"burung",
+"kuda"
+],
+"a": 0,
+"e": "Merlion: kepala singa, tubuh ikan; simbol Singapura."
+},
+{
+"id": "SG005",
+"cat": "Singapura",
+"sub": "Pemerintahan",
+"lv": "sedang",
+"q": "Bentuk negara Singapura adalah …",
+"o": [
+"republik dengan sistem parlementer",
+"monarki konstitusional",
+"monarki absolut",
+"federasi kerajaan"
+],
+"a": 0,
+"e": "Singapura adalah republik parlementer."
+},
+{
+"id": "SG006",
+"cat": "Singapura",
+"sub": "Sejarah",
+"lv": "sulit",
+"q": "Tokoh Inggris yang mendirikan pos dagang modern di Singapura pada 1819 adalah …",
+"o": [
+"Stamford Raffles",
+"Francis Light",
+"James Brooke",
+"Robert Clive"
+],
+"a": 0,
+"e": "Stamford Raffles mendirikan pos dagang di Singapura 1819; Francis Light di Penang, James Brooke di Sarawak."
+},
+{
+"id": "SG007",
+"cat": "Singapura",
+"sub": "Landmark",
+"lv": "sedang",
+"q": "Hotel tiga menara dengan SkyPark di puncaknya di Singapura adalah …",
+"o": [
+"Marina Bay Sands",
+"Petronas Twin Towers",
+"Grand Palace",
+"Wat Arun"
+],
+"a": 0,
+"e": "Marina Bay Sands berada di Marina Bay, Singapura."
+},
+{
+"id": "SG008",
+"cat": "Singapura",
+"sub": "Hubungan dengan Indonesia",
+"lv": "mudah",
+"q": "Indonesia dan Singapura sama-sama anggota pendiri organisasi regional …",
+"o": [
+"ASEAN",
+"APEC",
+"OPEC",
+"SAARC"
+],
+"a": 0,
+"e": "Keduanya pendiri ASEAN, 1967."
+},
+{
+"id": "MY001",
+"cat": "Malaysia",
+"sub": "Sejarah",
+"lv": "sedang",
+"q": "Persekutuan Tanah Melayu merdeka dari Inggris pada …",
+"o": [
+"31 Agustus 1957",
+"16 September 1963",
+"9 Agustus 1965",
+"17 Agustus 1945"
+],
+"a": 0,
+"e": "Malaya merdeka 31 Agustus 1957."
+},
+{
+"id": "MY002",
+"cat": "Malaysia",
+"sub": "Geografi",
+"lv": "mudah",
+"q": "Ibu kota Malaysia adalah …",
+"o": [
+"Kuala Lumpur",
+"Kuching",
+"Johor Bahru",
+"George Town"
+],
+"a": 0,
+"e": "Ibu kota Malaysia adalah Kuala Lumpur."
+},
+{
+"id": "MY003",
+"cat": "Malaysia",
+"sub": "Mata uang",
+"lv": "mudah",
+"q": "Mata uang Malaysia adalah …",
+"o": [
+"Ringgit",
+"Dolar Singapura",
+"Baht",
+"Rupiah"
+],
+"a": 0,
+"e": "Mata uang Malaysia adalah Ringgit (MYR)."
+},
+{
+"id": "MY004",
+"cat": "Malaysia",
+"sub": "Pemerintahan",
+"lv": "sedang",
+"q": "Kepala negara Malaysia bergelar …",
+"o": [
+"Yang di-Pertuan Agong",
+"Presiden",
+"Perdana Menteri",
+"Sultan Brunei"
+],
+"a": 0,
+"e": "Malaysia monarki konstitusional dengan Yang di-Pertuan Agong sebagai kepala negara."
+},
+{
+"id": "MY005",
+"cat": "Malaysia",
+"sub": "Bahasa",
+"lv": "mudah",
+"q": "Bahasa resmi Malaysia adalah …",
+"o": [
+"Bahasa Melayu",
+"Mandarin",
+"Tamil",
+"Thai"
+],
+"a": 0,
+"e": "Bahasa Melayu (Bahasa Malaysia) adalah bahasa resmi."
+},
+{
+"id": "MY006",
+"cat": "Malaysia",
+"sub": "Landmark",
+"lv": "mudah",
+"q": "Petronas Twin Towers terletak di kota …",
+"o": [
+"Kuala Lumpur",
+"Penang",
+"Malaka",
+"Kota Kinabalu"
+],
+"a": 0,
+"e": "Petronas Twin Towers ada di Kuala Lumpur."
+},
+{
+"id": "MY007",
+"cat": "Malaysia",
+"sub": "Sejarah",
+"lv": "sulit",
+"q": "Federasi Malaysia dibentuk 16 September 1963 dari Persekutuan Tanah Melayu, Singapura, Sabah, dan …",
+"o": [
+"Sarawak",
+"Brunei",
+"Penang",
+"Johor"
+],
+"a": 0,
+"e": "Sarawak ikut bergabung; Brunei tidak, Penang dan Johor sudah bagian Malaya."
+},
+{
+"id": "MY008",
+"cat": "Malaysia",
+"sub": "Hubungan dengan Indonesia",
+"lv": "sedang",
+"q": "Ketegangan Indonesia–Malaysia 1963–1966 menentang pembentukan Federasi Malaysia dikenal sebagai …",
+"o": [
+"Konfrontasi",
+"Perang Padri",
+"Agresi Militer",
+"Medan Area"
+],
+"a": 0,
+"e": "Konfrontasi (Ganyang Malaysia) terjadi 1963–1966."
+},
+{
+"id": "TH001",
+"cat": "Thailand",
+"sub": "Geografi",
+"lv": "mudah",
+"q": "Ibu kota Thailand adalah …",
+"o": [
+"Bangkok",
+"Chiang Mai",
+"Phuket",
+"Pattaya"
+],
+"a": 0,
+"e": "Bangkok adalah ibu kota Thailand."
+},
+{
+"id": "TH002",
+"cat": "Thailand",
+"sub": "Mata uang",
+"lv": "mudah",
+"q": "Mata uang Thailand adalah …",
+"o": [
+"Baht",
+"Riel",
+"Kip",
+"Ringgit"
+],
+"a": 0,
+"e": "Mata uang Thailand adalah Baht (THB)."
+},
+{
+"id": "TH003",
+"cat": "Thailand",
+"sub": "Bahasa",
+"lv": "mudah",
+"q": "Bahasa resmi Thailand adalah …",
+"o": [
+"Bahasa Thai",
+"Khmer",
+"Lao",
+"Burma"
+],
+"a": 0,
+"e": "Bahasa resmi Thailand adalah Thai."
+},
+{
+"id": "TH004",
+"cat": "Thailand",
+"sub": "Sejarah",
+"lv": "sedang",
+"q": "Satu-satunya negara Asia Tenggara yang tidak pernah dijajah bangsa Eropa adalah …",
+"o": [
+"Thailand",
+"Filipina",
+"Myanmar",
+"Kamboja"
+],
+"a": 0,
+"e": "Thailand (Siam) tidak pernah dijajah bangsa Eropa."
+},
+{
+"id": "TH005",
+"cat": "Thailand",
+"sub": "Pemerintahan",
+"lv": "sedang",
+"q": "Sejak revolusi 1932, Thailand menganut sistem …",
+"o": [
+"monarki konstitusional",
+"republik federal",
+"monarki absolut",
+"kekaisaran"
+],
+"a": 0,
+"e": "Revolusi 1932 mengakhiri monarki absolut."
+},
+{
+"id": "TH006",
+"cat": "Thailand",
+"sub": "Budaya",
+"lv": "sedang",
+"q": "Festival Songkran di Thailand identik dengan tradisi …",
+"o": [
+"saling menyiram air",
+"melarung krathong ke sungai",
+"karnaval topeng",
+"pesta kembang api Imlek"
+],
+"a": 0,
+"e": "Songkran (tahun baru Thailand, April) dirayakan dengan saling menyiram air; melarung krathong adalah Loy Krathong."
+},
+{
+"id": "TH007",
+"cat": "Thailand",
+"sub": "Landmark",
+"lv": "mudah",
+"q": "Kompleks istana bersejarah di Bangkok adalah …",
+"o": [
+"Grand Palace",
+"Angkor Wat",
+"Borobudur",
+"Marina Bay Sands"
+],
+"a": 0,
+"e": "Grand Palace ada di Bangkok."
+},
+{
+"id": "TH008",
+"cat": "Thailand",
+"sub": "Budaya",
+"lv": "mudah",
+"q": "Seni bela diri tradisional Thailand yang dikenal sebagai seni delapan anggota tubuh adalah …",
+"o": [
+"Muay Thai",
+"Taekwondo",
+"Pencak Silat",
+"Capoeira"
+],
+"a": 0,
+"e": "Muay Thai memakai tinju, siku, lutut, dan tendangan."
+}
+]
+}
